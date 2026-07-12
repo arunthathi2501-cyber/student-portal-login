@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal</title>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+/* Login Card */
+
+.container{
+
+    width:350px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+    text-align:center;
+
+}
+
+.container h1{
+
+    color:#1e3a8a;
+    margin-bottom:25px;
+}
+
+.input-box{
+
+    position:relative;
+    margin:20px 0;
+}
+
+.input-box i{
+
+    position:absolute;
+    left:15px;
+    top:15px;
+    color:gray;
+}
+
+.input-box input{
+
+    width:100%;
+    padding:12px 12px 12px 45px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+}
+
+button{
+
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+
+    background:#1d4ed8;
+}
+
+/* Dashboard */
+
+.dashboard{
+
+    display:none;
+}
+
+.dashboard img{
+
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:5px solid #2563eb;
+    margin:15px 0;
+}
+
+.dashboard h2{
+
+    color:#2563eb;
+}
+
+.dashboard p{
+
+    margin:10px 0;
+    font-size:18px;
+}
+
+.logout{
+
+    margin-top:20px;
+    background:#ef4444;
+}
+
+.logout:hover{
+
+    background:#dc2626;
+}
+
+/* Responsive */
+
+@media(max-width:450px){
+
+.container{
+
+width:90%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Login Page -->
+
+<div class="container" id="loginPage">
+
+<h1>🎓 Student Portal</h1>
+
+<div class="input-box">
+
+<i class="fa-solid fa-user"></i>
+
+<input type="text" id="username"
+placeholder="Username">
+
+</div>
+
+<div class="input-box">
+
+<i class="fa-solid fa-lock"></i>
+
+<input type="password" id="password"
+placeholder="Password">
+
+</div>
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<!-- Dashboard -->
+
+<div class="container dashboard" id="dashboard">
+
+<h2 id="welcome"></h2>
+<i class="fa-solid fa-user-graduate"
+style="font-size:80px;color:#2563eb;margin:20px 0;"></i>
+<p id="datetime"></p>
+
+<button class="logout"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+<script>
+
+function login(){
+
+let user=document.getElementById("username").value;
+
+let pass=document.getElementById("password").value;
+
+if(user=="" || pass==""){
+
+alert("Please enter Username and Password");
+
+return;
+
+}
+
+document.getElementById("loginPage").style.display="none";
+
+document.getElementById("dashboard").style.display="block";
+
+document.getElementById("welcome").innerHTML="Welcome, "+user;
+
+updateTime();
+
+setInterval(updateTime,1000);
+
+}
+
+function updateTime(){
+
+let now=new Date();
+
+document.getElementById("datetime").innerHTML=
+
+now.toLocaleDateString()+"<br>"+
+
+now.toLocaleTimeString();
+
+}
+
+function logout(){
+
+document.getElementById("dashboard").style.display="none";
+
+document.getElementById("loginPage").style.display="block";
+
+document.getElementById("username").value="";
+
+document.getElementById("password").value="";
+
+}
+
+</script>
+
+</body>
+</html>
